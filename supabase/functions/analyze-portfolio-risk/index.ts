@@ -67,12 +67,14 @@ serve(async (req) => {
 
     const aiData = await aiResponse.json();
     let content = aiData.choices[0].message.content.trim();
+    
     // Remove markdown code blocks if present
     if (content.startsWith('```json')) {
-      content = content.slice(7, -3).trim();
+      content = content.replace(/^```json\s*\n?/, '').replace(/\n?```\s*$/, '');
     } else if (content.startsWith('```')) {
-      content = content.slice(3, -3).trim();
+      content = content.replace(/^```\s*\n?/, '').replace(/\n?```\s*$/, '');
     }
+    
     const analysis = JSON.parse(content);
 
     // Store insights

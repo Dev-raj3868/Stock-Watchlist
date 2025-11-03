@@ -53,7 +53,16 @@ serve(async (req) => {
     }
 
     const aiData = await aiResponse.json();
-    const result = JSON.parse(aiData.choices[0].message.content);
+    let content = aiData.choices[0].message.content.trim();
+    
+    // Remove markdown code blocks if present
+    if (content.startsWith('```json')) {
+      content = content.replace(/^```json\s*\n?/, '').replace(/\n?```\s*$/, '');
+    } else if (content.startsWith('```')) {
+      content = content.replace(/^```\s*\n?/, '').replace(/\n?```\s*$/, '');
+    }
+    
+    const result = JSON.parse(content);
 
     return new Response(JSON.stringify(result), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
