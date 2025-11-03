@@ -4,7 +4,6 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Plus } from "lucide-react";
 import { z } from "zod";
-import { StockSearchWithRecommendations } from "./StockSearchWithRecommendations";
 
 const stockSchema = z.object({
   symbol: z
@@ -73,12 +72,16 @@ const AddStockForm = ({ onAdd }: AddStockFormProps) => {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
             <label className="text-sm font-medium">Stock Symbol</label>
-            <StockSearchWithRecommendations
+            <Input
+              type="text"
+              placeholder="Enter stock symbol (e.g., AAPL, MSFT, TCS)"
               value={symbol}
-              onChange={(value) => {
-                setSymbol(value);
+              onChange={(e) => {
+                setSymbol(e.target.value.toUpperCase());
                 setError("");
               }}
+              maxLength={5}
+              className={error ? "border-destructive" : ""}
             />
           </div>
           <div className="grid grid-cols-2 gap-4">
