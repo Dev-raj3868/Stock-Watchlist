@@ -14,7 +14,240 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      portfolio_insights: {
+        Row: {
+          created_at: string
+          id: string
+          insight_data: Json
+          insight_type: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          insight_data: Json
+          insight_type: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          insight_data?: Json
+          insight_type?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string | null
+          full_name: string | null
+          id: string
+          mobile: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string | null
+          full_name?: string | null
+          id: string
+          mobile?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string | null
+          full_name?: string | null
+          id?: string
+          mobile?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      stock_alerts: {
+        Row: {
+          alert_type: string
+          created_at: string
+          id: string
+          is_active: boolean
+          stock_symbol: string
+          target_value: number | null
+          triggered_at: string | null
+          user_id: string
+        }
+        Insert: {
+          alert_type: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          stock_symbol: string
+          target_value?: number | null
+          triggered_at?: string | null
+          user_id: string
+        }
+        Update: {
+          alert_type?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          stock_symbol?: string
+          target_value?: number | null
+          triggered_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      stock_history: {
+        Row: {
+          action: string
+          created_at: string | null
+          id: string
+          price: number | null
+          quantity: number | null
+          stock_symbol: string
+          user_id: string
+        }
+        Insert: {
+          action: string
+          created_at?: string | null
+          id?: string
+          price?: number | null
+          quantity?: number | null
+          stock_symbol: string
+          user_id: string
+        }
+        Update: {
+          action?: string
+          created_at?: string | null
+          id?: string
+          price?: number | null
+          quantity?: number | null
+          stock_symbol?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      stock_news: {
+        Row: {
+          created_at: string
+          id: string
+          news_summary: string
+          sentiment_label: string
+          sentiment_score: number
+          source_data: Json | null
+          stock_symbol: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          news_summary: string
+          sentiment_label: string
+          sentiment_score: number
+          source_data?: Json | null
+          stock_symbol: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          news_summary?: string
+          sentiment_label?: string
+          sentiment_score?: number
+          source_data?: Json | null
+          stock_symbol?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      stock_predictions: {
+        Row: {
+          created_at: string
+          id: string
+          prediction_data: Json
+          prediction_type: string
+          stock_symbol: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          prediction_data: Json
+          prediction_type: string
+          stock_symbol: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          prediction_data?: Json
+          prediction_type?: string
+          stock_symbol?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      stock_recommendations: {
+        Row: {
+          confidence_score: number
+          created_at: string
+          id: string
+          reasoning: string
+          recommendation_type: string
+          risk_level: string
+          stock_symbol: string
+          user_id: string
+        }
+        Insert: {
+          confidence_score: number
+          created_at?: string
+          id?: string
+          reasoning: string
+          recommendation_type: string
+          risk_level: string
+          stock_symbol: string
+          user_id: string
+        }
+        Update: {
+          confidence_score?: number
+          created_at?: string
+          id?: string
+          reasoning?: string
+          recommendation_type?: string
+          risk_level?: string
+          stock_symbol?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      stocks: {
+        Row: {
+          created_at: string
+          id: string
+          price: number | null
+          quantity: number | null
+          symbol: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          price?: number | null
+          quantity?: number | null
+          symbol: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          price?: number | null
+          quantity?: number | null
+          symbol?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

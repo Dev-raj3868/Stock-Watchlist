@@ -8,6 +8,7 @@ import { AppSidebar } from "@/components/AppSidebar";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import AddStockForm from "@/components/AddStockForm";
 import StockCard from "@/components/StockCard";
+import { VoiceRecorder } from "@/components/VoiceRecorder";
 
 interface Stock {
   id: string;
@@ -107,15 +108,50 @@ const AddStock = () => {
     }
   };
 
+  const handleVoiceCommand = async (transcript: string) => {
+    const lowerText = transcript.toLowerCase();
+    
+    // Check for delete commands
+    const deleteMatch = lowerText.match(/delete|remove\s+(\w+)/i);
+    if (deleteMatch) {
+      const symbol = deleteMatch[1].toUpperCase();
+      const stock = stocks.find(s => s.symbol === symbol);
+      if (stock) {
+        await handleDeleteStock(stock.id);
+        return;
+      }
+    }
+
+    // Check for add commands - extract symbol, quantity, and price
+    const addMatch = lowerText.match(/add|buy\s+(\d+)?\s*(?:shares?\s+of\s+)?(\w+)(?:\s+at\s+(?:rupees?\s+)?(\d+(?:\.\d+)?))?/i);
+    if (addMatch) {
+      const quantity = addMatch[1] ? parseInt(addMatch[1]) : 1;
+      const symbol = addMatch[2].toUpperCase();
+      const price = addMatch[3] ? parseFloat(addMatch[3]) : 0;
+      
+      await handleAddStock(symbol, quantity, price);
+      return;
+    }
+
+    toast({
+      title: "Command not recognized",
+      description: "Try saying 'Add AAPL' or 'Delete MSFT'",
+      variant: "destructive",
+    });
+  };
+
   return (
     <div className="flex w-full min-h-screen">
       <AppSidebar />
       <div className="flex-1">
         <header className="border-b bg-card/50 backdrop-blur-sm sticky top-0 z-10">
-          <div className="container mx-auto px-4 py-4 flex items-center gap-3">
-            <SidebarTrigger />
-            <PlusCircle className="w-6 h-6 text-primary" />
-            <h1 className="text-2xl font-bold">Add Stock</h1>
+          <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <SidebarTrigger />
+              <PlusCircle className="w-6 h-6 text-primary" />
+              <h1 className="text-2xl font-bold">Add Stock</h1>
+            </div>
+            <VoiceRecorder onTranscript={handleVoiceCommand} />
           </div>
         </header>
         <main className="bg-gradient-to-br from-background via-accent/10 to-background p-8">

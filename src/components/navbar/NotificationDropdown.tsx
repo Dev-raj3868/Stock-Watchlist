@@ -33,11 +33,23 @@ export function NotificationDropdown() {
         .from("stock_history")
         .select("id, stock_symbol, action, created_at")
         .order("created_at", { ascending: false })
-        .limit(5);
+        .limit(10);
 
       if (error) throw error;
       
-      const formattedNotifications = (data || []).map(item => ({
+      // Remove duplicates based on stock_symbol and action combination
+      const uniqueData = (data || []).reduce((acc: any[], current) => {
+        const exists = acc.find(
+          item => item.stock_symbol === current.stock_symbol && 
+                 item.action === current.action
+        );
+        if (!exists) {
+          acc.push(current);
+        }
+        return acc;
+      }, []).slice(0, 5); // Take only first 5 unique entries
+
+      const formattedNotifications = uniqueData.map(item => ({
         id: item.id,
         title: `Stock ${item.stock_symbol} was ${item.action}`,
         created_at: item.created_at,
@@ -47,6 +59,25 @@ export function NotificationDropdown() {
       setUnreadCount(formattedNotifications.length);
     } catch (error) {
       console.error("Error fetching notifications:", error);
+    }
+  };
+
+  const clearAllNotifications = async () => {
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return;
+
+      const { error } = await supabase
+        .from("stock_history")
+        .delete()
+        .eq("user_id", user.id);
+
+      if (error) throw error;
+
+      setNotifications([]);
+      setUnreadCount(0);
+    } catch (error) {
+      console.error("Error clearing notifications:", error);
     }
   };
 
@@ -66,7 +97,19 @@ export function NotificationDropdown() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-80 bg-card z-50" align="end">
-        <DropdownMenuLabel>Notifications</DropdownMenuLabel>
+        <div className="flex items-center justify-between px-4 py-2">
+          <DropdownMenuLabel className="p-0">Notifications</DropdownMenuLabel>
+          {notifications.length > 0 && (
+            <Button 
+              variant="ghost" 
+              size="sm"
+              onClick={clearAllNotifications}
+              className="h-7 text-xs"
+            >
+              Clear All
+            </Button>
+          )}
+        </div>
         <DropdownMenuSeparator />
         {notifications.length === 0 ? (
           <div className="p-4 text-center text-sm text-muted-foreground">

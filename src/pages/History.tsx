@@ -45,24 +45,7 @@ const History = () => {
 
       if (error) throw error;
       
-      // Group by stock_symbol and action, keep only the latest entry for each unique combination
-      const uniqueHistory = (data || []).reduce((acc: HistoryItem[], current) => {
-        const existing = acc.find(
-          item => item.stock_symbol === current.stock_symbol && item.action === current.action
-        );
-        
-        if (!existing) {
-          acc.push(current);
-        } else if (new Date(current.created_at) > new Date(existing.created_at)) {
-          // Replace with newer entry if found
-          const index = acc.indexOf(existing);
-          acc[index] = current;
-        }
-        
-        return acc;
-      }, []);
-      
-      setHistory(uniqueHistory);
+      setHistory(data || []);
     } catch (error: any) {
       toast({
         title: "Error loading history",
