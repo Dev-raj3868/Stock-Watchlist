@@ -1,56 +1,56 @@
-# Welcome to your Market-list-app
+# Stock Watchlist
 
-## Project info
+A stock-watchlist interface for collecting and reviewing selected market symbols. The project is structured as a React/TypeScript web application.
 
-**URL**: https://addstockmarket.netlify.app/
+## Features / current application areas
 
-## How can I edit this code?
+Watchlist-oriented interface; reusable data and UI components; market-monitoring presentation. A watchlist does not itself provide brokerage execution or guarantee real-time prices; verify the configured market-data provider and its terms.
 
-There are several ways of editing your application.
+## Technology stack
 
-**Use your preferred IDE**
+React, TypeScript, Vite, Tailwind CSS, Radix UI.
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. 
+## Getting started
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### Requirements
 
-Follow these steps:
+- Node.js 20 or a version compatible with this repository's dependencies
+- npm
+- Git
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+### Install dependencies
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+```bash
+git clone https://github.com/Dev-raj3868/Stock-Watchlist.git
+cd Stock-Watchlist
+npm install
+```
 
-# Step 3: Install the necessary dependencies.
-npm i
+### Start development server
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+### Build for deployment
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```bash
+npm run build
+```
 
-**Use GitHub Codespaces**
+Refer to the package manifest for exact scripts and versions. Configure required service URLs and keys locally; do not commit real .env files or secrets.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Security and production notes
 
-## What technologies are used for this project?
+- Enforce authentication and role-based authorization on the backend, not only in the UI.
+- Validate booking, customer and payment actions server-side.
+- Keep AI-provider credentials server-side and handle user data according to applicable privacy requirements.
+- For stock features, disclose data delays and keep educational information separate from investment advice.
 
-This project is built with:
+## License
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-- 
+All rights are reserved. See [LICENSE](./LICENSE) for viewing and evaluation restrictions.
+
+## Author
+
+**Dev Raj** · [GitHub](https://github.com/Dev-raj3868)
